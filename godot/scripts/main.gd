@@ -130,7 +130,7 @@ func _build_world() -> void:
 	var left_wall := _box(Vector3(0.35, 0.7, 10000), _mat(Color(1.0, 0.48, 0.16)))
 	add_child(left_wall)
 	left_wall.position = Vector3(-5.3, 0.15, -4880)
-	var right_wall := _box(Vector3(0.35, 0.7, 1000), _mat(Color(1.0, 0.48, 0.16)))
+	var right_wall := _box(Vector3(0.35, 0.7, 10000), _mat(Color(1.0, 0.48, 0.16)))
 	add_child(right_wall)
 	right_wall.position = Vector3(5.3, 0.15, -4880)
 
@@ -266,10 +266,10 @@ func _recycle_course() -> void:
 
 func _build_camera() -> void:
 	camera = Camera3D.new()
-	camera.current = true
 	camera.fov = 66.0
 	camera.position = Vector3(0, 7.2, 12.5)
 	add_child(camera)
+	camera.make_current()
 	camera.look_at(Vector3(0, 0.8, -8), Vector3.UP)
 
 func _update_camera(delta: float) -> void:
