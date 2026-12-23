@@ -381,7 +381,8 @@ func _restart() -> void:
 	jump_height = 0.0
 	jump_velocity = 0.0
 	crashed = false
-	car.position = Vector3.ZERO
+	car.position = Vector3(0, 0.2, 0)
+	car.rotation = Vector3.ZERO
 	message_label.text = ""
 	var b: Button = get_meta("restart_button")
 	b.visible = false
