@@ -51,18 +51,23 @@ jobs:
           EOF
       - name: Import project
         run: godot --headless --editor --path godot --quit
-      - name: Validate project scripts
+      - name: Run Godot startup and shader validation
         run: |
           set -o pipefail
-          godot --headless --path godot --quit 2>&1 | tee /tmp/godot-validation.log
-          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/godot-validation.log; then
-            echo "Godot script validation failed"
+          timeout 30s godot --headless --path godot --quit-after 120 2>&1 | tee /tmp/godot-runtime.log
+          if grep -Ei "SCRIPT ERROR|Parse Error|Failed to load script|SHADER ERROR|Shader compilation failed|ERROR: Shader" /tmp/godot-runtime.log; then
+            echo "Godot runtime or shader validation failed"
             exit 1
           fi
       - name: Export Android APK
         run: |
+          set -o pipefail
           mkdir -p godot/build
-          godot --headless --path godot --export-debug "Android" build/CarEvolve.apk
+          godot --headless --path godot --export-debug "Android" build/CarEvolve.apk 2>&1 | tee /tmp/godot-export.log
+          if grep -Ei "SCRIPT ERROR|Parse Error|Failed to load script|SHADER ERROR|Shader compilation failed|ERROR: Shader" /tmp/godot-export.log; then
+            echo "Godot export reported a script or shader error"
+            exit 1
+          fi
           test -s godot/build/CarEvolve.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
