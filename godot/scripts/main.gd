@@ -124,16 +124,20 @@ func _build_environment() -> void:
 
 func _build_world() -> void:
 	var ground := _box(Vector3(90, 0.5, 1000), grass_mat)
+	add_child(ground)
 	ground.position = Vector3(0, -0.55, -380)
 	var left_wall := _box(Vector3(0.35, 0.7, 1000), _mat(Color(1.0, 0.48, 0.16)))
+	add_child(left_wall)
 	left_wall.position = Vector3(-5.3, 0.15, -380)
 	var right_wall := _box(Vector3(0.35, 0.7, 1000), _mat(Color(1.0, 0.48, 0.16)))
+	add_child(right_wall)
 	right_wall.position = Vector3(5.3, 0.15, -380)
 
 func _spawn_course() -> void:
-	for i in range(6):
-		var z := -float(i) * SEGMENT_LENGTH
-		_make_road_segment(z)
+	if road_segments.is_empty():
+		for i in range(6):
+			var z := -float(i) * SEGMENT_LENGTH
+			_make_road_segment(z)
 	for i in range(90):
 		var z := -12.0 - float(i) * 6.0
 		if i % 7 == 0:
@@ -226,7 +230,7 @@ func _check_pickups_and_hits() -> void:
 		if not is_instance_valid(item): continue
 		var dz := absf(item.position.z - car.position.z)
 		if item.rotation.x != 0.0 and dz < 2.4 and absf(item.position.x - car.position.x) < 3.0 and jump_height < 0.2:
-			jump_velocity = 10.0
+			jump_velocity = 10.0 + float(turbo_level) * 1.5
 			item.queue_free()
 		elif item.rotation.x == 0.0 and dz < 1.15 and absf(item.position.x - car.position.x) < 1.35 and jump_height < 0.75:
 			_crash()
