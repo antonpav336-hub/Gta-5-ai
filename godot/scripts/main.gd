@@ -244,6 +244,8 @@ func _animate_pickups(delta: float) -> void:
 			item.position.y = 0.18 + sin(Time.get_ticks_msec() * 0.002) * 0.035
 
 func _recycle_course() -> void:
+	if not road_segments.is_empty() and car.position.z < road_segments[road_segments.size() - 1].position.z + 360.0:
+		_make_road_segment(road_segments[road_segments.size() - 1].position.z - SEGMENT_LENGTH)
 	for coin in coins:
 		if is_instance_valid(coin) and coin.position.z > car.position.z + 15.0:
 			coin.queue_free()
