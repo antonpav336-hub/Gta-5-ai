@@ -124,15 +124,15 @@ func _build_environment() -> void:
 	add_child(sun)
 
 func _build_world() -> void:
-	var ground := _box(Vector3(90, 0.5, 1000), grass_mat)
+	var ground := _box(Vector3(90, 0.5, 10000), grass_mat)
 	add_child(ground)
-	ground.position = Vector3(0, -0.55, -380)
-	var left_wall := _box(Vector3(0.35, 0.7, 1000), _mat(Color(1.0, 0.48, 0.16)))
+	ground.position = Vector3(0, -0.55, -4880)
+	var left_wall := _box(Vector3(0.35, 0.7, 10000), _mat(Color(1.0, 0.48, 0.16)))
 	add_child(left_wall)
-	left_wall.position = Vector3(-5.3, 0.15, -380)
+	left_wall.position = Vector3(-5.3, 0.15, -4880)
 	var right_wall := _box(Vector3(0.35, 0.7, 1000), _mat(Color(1.0, 0.48, 0.16)))
 	add_child(right_wall)
-	right_wall.position = Vector3(5.3, 0.15, -380)
+	right_wall.position = Vector3(5.3, 0.15, -4880)
 
 func _spawn_course() -> void:
 	if road_segments.is_empty():
