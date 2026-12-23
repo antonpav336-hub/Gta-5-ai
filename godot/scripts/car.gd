@@ -3,12 +3,14 @@ class_name PlayerCar
 
 var wheel_nodes: Array[MeshInstance3D] = []
 var paint := Color(0.95, 0.16, 0.08)
+var body_material: StandardMaterial3D
 
 func _ready() -> void:
 	_build_car()
 
 func _build_car() -> void:
-	var body_mat := _mat(paint, 0.28, 0.3)
+	body_material = _mat(paint, 0.28, 0.3)
+	var body_mat := body_material
 	var glass := _mat(Color(0.035,0.16,0.23),0.25,0.18)
 	var dark := _mat(Color(0.025,0.03,0.045),0.1,0.8)
 	var chrome := _mat(Color(0.72,0.82,0.9),0.75,0.22)
@@ -64,3 +66,4 @@ func _mat(color: Color, metallic: float = 0.0, roughness: float = 0.5) -> Standa
 	material.metallic = metallic
 	material.roughness = roughness
 	return material
+\nfunc apply_upgrade(level: int) -> void:\n\tvar colors := [Color(0.95,0.16,0.08), Color(0.08,0.62,1.0), Color(0.55,0.18,0.95), Color(1.0,0.58,0.05), Color(0.12,0.88,0.48)]\n\tpaint = colors[posmod(level, colors.size())]\n\tif is_instance_valid(body_material):\n\t\tbody_material.albedo_color = paint\n
