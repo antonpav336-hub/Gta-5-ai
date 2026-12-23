@@ -235,9 +235,9 @@ func _build_ui() -> void:
 	speed_label.text = "0 KM/H"
 	panel.add_child(speed_label)
 	_add_touch_button(root, "◀", Vector2(24, -170), "steer_left", false)
-	_add_touch_button(layer, "▶", Vector2(128, -170), "steer_right", false)
-	_add_touch_button(layer, "BRAKE", Vector2(-210, -170), "brake", true)
-	_add_touch_button(layer, "GAS", Vector2(-105, -170), "accelerate", true)
+	_add_touch_button(root, "▶", Vector2(128, -170), "steer_right", false)
+	_add_touch_button(root, "BRAKE", Vector2(-210, -170), "brake", true)
+	_add_touch_button(root, "GAS", Vector2(-105, -170), "accelerate", true)
 
 func _add_touch_button(parent: Control, title: String, offset: Vector2, action: String, right_side: bool) -> void:
 	var button := Button.new()
