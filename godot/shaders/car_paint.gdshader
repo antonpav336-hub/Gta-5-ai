@@ -17,6 +17,5 @@ void fragment() {
 	ROUGHNESS = mix(0.24, 0.11, fresnel);
 	SPECULAR = 0.92;
 	CLEARCOAT = clearcoat_amount;
-	CLEARCOAT_GLOSS = 0.92;
 	EMISSION = reflection_tint.rgb * fresnel * 0.035;
 }
