@@ -6,6 +6,7 @@ on:
     paths:
       - 'car-evolve-project.zip'
       - '.github/workflows/build-apk.yml'
+      - 'patches/**'
   workflow_dispatch:
 
 permissions:
