@@ -4,7 +4,7 @@ config_version=5
 config/name="Car Evolve"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
-config/description="Arcade driving prototype with procedural terrain and vehicle physics"
+config/description="Portrait 3D arcade runner with car evolution, coins, ramps and garage upgrades"
 
 [display]
 window/size/viewport_width=720
