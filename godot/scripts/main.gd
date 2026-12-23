@@ -47,6 +47,7 @@ func _ready() -> void:
 	car = CarScript.new()
 	add_child(car)
 	car.position = Vector3(0, 0.2, 0)
+	car.apply_upgrade(engine_level + turbo_level)
 	_build_camera()
 	_build_ui()
 	_spawn_course()
