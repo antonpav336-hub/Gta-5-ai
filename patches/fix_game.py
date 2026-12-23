@@ -22,27 +22,32 @@ replace('app/car-evolve/src/game/GameEngine.ts',
 replace('app/car-evolve/src/game/GameEngine.ts',
     'this.car.group.rotation.z = THREE.MathUtils.lerp(this.car.group.rotation.z, -this.steering * .12, .12);',
     'this.car.group.rotation.z = THREE.MathUtils.lerp(this.car.group.rotation.z, -this.steering * .08, .12);\n      this.car.group.rotation.y = THREE.MathUtils.lerp(this.car.group.rotation.y, this.steering * .055, .1);')
-replace('app/car-evolve/src/game/carFactory.ts',
-    'box(group, [1.72, .55, .06], [0, 1.42, .96], 0x142638, glass);',
-    'box(group, [1.72, .55, .06], [0, 1.42, -1.2], 0x142638, glass);')
-replace('app/car-evolve/src/game/carFactory.ts',
-    'box(group, [1.72, .52, .06], [0, 1.42, -1.2], 0x142638, glass);',
-    'box(group, [1.72, .52, .06], [0, 1.42, .96], 0x142638, glass);')
-replace('app/car-evolve/src/game/carFactory.ts',
-    'box(group, [2.2, .24, .2], [0, .58, 2.2], 0x20252a);',
-    'box(group, [2.2, .24, .2], [0, .58, -2.2], 0x20252a);')
-replace('app/car-evolve/src/game/carFactory.ts',
-    'box(group, [2.2, .24, .2], [0, .58, -2.2], 0x20252a);',
-    'box(group, [2.2, .24, .2], [0, .58, 2.2], 0x20252a);')
-replace('app/car-evolve/src/game/carFactory.ts',
-    'box(group, [1.75, .28, .1], [0, .9, 2.25], 0x252b31);',
-    'box(group, [1.75, .28, .1], [0, .9, -2.25], 0x252b31);')
-replace('app/car-evolve/src/game/carFactory.ts',
-    '[x, .98, 2.31], 0xfff2c0);',
-    '[x, .98, -2.31], 0xfff2c0);')
-replace('app/car-evolve/src/game/carFactory.ts',
-    '[x, .95, -2.31], 0xe73528);',
-    '[x, .95, 2.31], 0xe73528);')
+p = Path('app/car-evolve/src/game/carFactory.ts'); s = p.read_text()
+old = """  const glass = new THREE.MeshStandardMaterial({ color: 0x142638, metalness: .3, roughness: .16 });
+  box(group, [1.72, .55, .06], [0, 1.42, .96], 0x142638, glass);
+  box(group, [1.72, .52, .06], [0, 1.42, -1.2], 0x142638, glass);"""
+new = """  const glass = new THREE.MeshStandardMaterial({ color: 0x142638, metalness: .3, roughness: .16 });
+  box(group, [1.72, .55, .06], [0, 1.42, -1.2], 0x142638, glass);
+  box(group, [1.72, .52, .06], [0, 1.42, .96], 0x142638, glass);"""
+if old not in s: raise SystemExit('Windshield patch target not found')
+s = s.replace(old, new, 1)
+old = """  box(group, [2.2, .24, .2], [0, .58, 2.2], 0x20252a);
+  box(group, [2.2, .24, .2], [0, .58, -2.2], 0x20252a);
+  box(group, [1.75, .28, .1], [0, .9, 2.25], 0x252b31);
+  for (const x of [-.82, .82]) {
+    box(group, [.42, .19, .08], [x, .98, 2.31], 0xfff2c0);
+    box(group, [.42, .16, .08], [x, .95, -2.31], 0xe73528);
+  }"""
+new = """  box(group, [2.2, .24, .2], [0, .58, -2.2], 0x20252a);
+  box(group, [2.2, .24, .2], [0, .58, 2.2], 0x20252a);
+  box(group, [1.75, .28, .1], [0, .9, -2.25], 0x252b31);
+  for (const x of [-.82, .82]) {
+    box(group, [.42, .19, .08], [x, .98, -2.31], 0xfff2c0);
+    box(group, [.42, .16, .08], [x, .95, 2.31], 0xe73528);
+  }"""
+if old not in s: raise SystemExit('Front/rear lights patch target not found')
+s = s.replace(old, new, 1)
+p.write_text(s)
 p = Path('app/car-evolve/src/game/physics.ts'); s = p.read_text()
 s = s.replace('steering * (s.onGround ? 15 : 5)', 'steering * (s.onGround ? 11 : 4.2)')
 s = s.replace('Math.pow(.08, dt)', 'Math.pow(s.onGround ? .16 : .72, dt)')
