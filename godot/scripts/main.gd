@@ -216,9 +216,9 @@ func _make_ramp(z: float) -> void:
 	var label := Label3D.new()
 	label.text = "JUMP!"
 	label.font_size = 48
-	label.position = Vector3(0, 1.0, z)
+	label.position = Vector3(0, 0.9, 0)
 	label.modulate = Color(1.0, 0.95, 0.55)
-	add_child(label)
+	ramp.add_child(label)
 	obstacles.append(ramp)
 
 func _check_pickups_and_hits() -> void:
@@ -260,6 +260,8 @@ func _recycle_course() -> void:
 			_make_coin_line(base_z - float(i) * 12.0, [-3.1,0.0,3.1][i % 3], 3)
 		for i in range(5):
 			_make_obstacle(base_z - 20.0 - float(i) * 42.0, [-3.1,0.0,3.1][i % 3])
+		for i in range(2):
+			_make_ramp(base_z - 55.0 - float(i) * 105.0)
 
 func _build_camera() -> void:
 	camera = Camera3D.new()
@@ -346,6 +348,7 @@ func _buy_upgrade(kind: String) -> void:
 		"income": income_level += 1; coin_multiplier += 1
 		"turbo": turbo_level += 1
 	_save_game()
+	if is_instance_valid(car): car.apply_upgrade(engine_level + turbo_level)
 	_update_hud()
 
 func _open_garage() -> void:
