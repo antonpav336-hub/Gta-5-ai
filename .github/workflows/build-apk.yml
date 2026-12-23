@@ -1,0 +1,78 @@
+name: Build Car Evolve Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'car-evolve-project.zip'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Extract project
+        run: |
+          mkdir -p app
+          unzip -q car-evolve-project.zip -d app
+          test -f app/car-evolve/package.json
+      - name: Install dependencies
+        working-directory: app/car-evolve
+        run: npm install --no-audit --no-fund
+      - name: Build web app
+        working-directory: app/car-evolve
+        run: npm run build
+      - name: Create Android project
+        working-directory: app/car-evolve
+        run: npx cap add android
+      - name: Sync Capacitor
+        working-directory: app/car-evolve
+        run: npx cap sync android
+      - name: Set Android SDK versions
+        working-directory: app/car-evolve
+        run: |
+          if [ -f android/variables.gradle ]; then
+            sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 24/' android/variables.gradle
+            sed -i 's/targetSdkVersion = [0-9]*/targetSdkVersion = 34/' android/variables.gradle
+          fi
+      - name: Force portrait orientation
+        working-directory: app/car-evolve
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('android/app/src/main/AndroidManifest.xml')
+          s = p.read_text()
+          if 'android:screenOrientation=' in s:
+              s = re.sub(r'android:screenOrientation="[^"]+"', 'android:screenOrientation="portrait"', s)
+          else:
+              s = re.sub(r'(<activity\\b)', r'\\1 android:screenOrientation="portrait"', s, count=1)
+          p.write_text(s)
+          PY
+      - name: Assemble debug APK
+        working-directory: app/car-evolve/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: car-evolve-debug-apk
+          path: app/car-evolve/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
