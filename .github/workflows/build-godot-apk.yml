@@ -14,18 +14,31 @@ permissions:
 jobs:
   export-android:
     runs-on: ubuntu-latest
-    container:
-      image: barichello/godot-ci:4.3.0
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Check Godot and templates
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
         run: |
-          godot --version
-          mkdir -p godot/build
+          sdkmanager --install "platform-tools" "build-tools;34.0.0" "platforms;android-34" "cmdline-tools;latest" "cmake;3.10.2.4988404" "ndk;23.2.8568313"
+      - name: Setup Godot and export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+          include-templates: true
+      - name: Import project
+        run: godot --headless --editor --path godot --quit
       - name: Export Android APK
         run: |
-          godot --headless --path godot --verbose --export-debug "Android" godot/build/CarEvolve.apk
+          mkdir -p godot/build
+          godot --headless --path godot --export-debug "Android" godot/build/CarEvolve.apk
           test -s godot/build/CarEvolve.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
