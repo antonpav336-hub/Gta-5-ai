@@ -52,7 +52,13 @@ jobs:
       - name: Import project
         run: godot --headless --editor --path godot --quit
       - name: Validate project scripts
-        run: godot --headless --path godot --quit
+        run: |
+          set -o pipefail
+          godot --headless --path godot --quit 2>&1 | tee /tmp/godot-validation.log
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/godot-validation.log; then
+            echo "Godot script validation failed"
+            exit 1
+          fi
       - name: Export Android APK
         run: |
           mkdir -p godot/build
