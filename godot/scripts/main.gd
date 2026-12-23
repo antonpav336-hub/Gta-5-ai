@@ -33,7 +33,7 @@ var garage_panel: Panel
 var left_pressed := false
 var right_pressed := false
 var touch_start := Vector2.ZERO
-var road_mat: StandardMaterial3D
+var road_mat: ShaderMaterial
 var stripe_mat: StandardMaterial3D
 var grass_mat: StandardMaterial3D
 var coin_mat: StandardMaterial3D
@@ -96,7 +96,10 @@ func _input(event: InputEvent) -> void:
 		lane_x = clampf(lane_x + event.relative.x * 0.012, -4.15, 4.15)
 
 func _make_materials() -> void:
-	road_mat = _mat(Color(0.12, 0.15, 0.2), 0.0, 0.9)
+	road_mat = ShaderMaterial.new()
+	road_mat.shader = preload("res://shaders/road_reflections.gdshader")
+	road_mat.set_shader_parameter("asphalt_color", Color(0.045, 0.065, 0.10, 1.0))
+	road_mat.set_shader_parameter("sheen_color", Color(0.18, 0.48, 0.78, 1.0))
 	stripe_mat = _mat(Color(1.0, 0.88, 0.48))
 	grass_mat = _mat(Color(0.24, 0.68, 0.38))
 	coin_mat = _mat(Color(1.0, 0.72, 0.08), 0.65, 0.25)
@@ -114,12 +117,15 @@ func _build_environment() -> void:
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.8, 0.88, 1.0)
-	env.ambient_light_energy = 0.85
+	env.ambient_light_energy = 1.0
+	env.ambient_light_color = Color(0.72, 0.82, 1.0)
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	world.environment = env
 	add_child(world)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -25, 0)
-	sun.light_energy = 1.35
+	sun.light_energy = 1.65
+	sun.light_color = Color(1.0, 0.91, 0.78)
 	sun.shadow_enabled = true
 	add_child(sun)
 
