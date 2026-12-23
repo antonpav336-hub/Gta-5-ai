@@ -89,7 +89,7 @@ func _input(event: InputEvent) -> void:
 		if event.pressed:
 			touch_start = event.position
 		else:
-			var dx := event.position.x - touch_start.x
+			var dx: float = event.position.x - touch_start.x
 			if absf(dx) > 30.0 and not garage_open and not crashed:
 				lane_x = clampf(lane_x + signf(dx) * 2.0, -4.0, 4.0)
 	elif event is InputEventScreenDrag and not garage_open and not crashed:
