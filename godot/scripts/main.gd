@@ -11,7 +11,7 @@ func _ready() -> void:
 	_build_environment()
 	_build_track()
 	car = CarScript.new()
-	car.position = Vector3(0, 2.4, 3)
+	car.position = Vector3(0, 1.35, 3)
 	add_child(car)
 	_build_camera()
 	_build_ui()
