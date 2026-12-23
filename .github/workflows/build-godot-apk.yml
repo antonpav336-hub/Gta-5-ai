@@ -1,0 +1,36 @@
+name: Build Car Evolve Godot Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'godot/**'
+      - '.github/workflows/build-godot-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export-android:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3.0
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check Godot and templates
+        run: |
+          godot --version
+          mkdir -p godot/build
+      - name: Export Android APK
+        run: |
+          godot --headless --path godot --verbose --export-debug "Android" godot/build/CarEvolve.apk
+          test -s godot/build/CarEvolve.apk
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: car-evolve-godot-debug-apk
+          path: godot/build/CarEvolve.apk
+          if-no-files-found: error
+          retention-days: 14
